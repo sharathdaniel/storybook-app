@@ -111,6 +111,52 @@ git config core.eol lf
 
 ---
 
+## Developing against a local StyleBase
+
+By default the app uses the StyleBase tag pinned in `package.json`. To try StyleBase
+changes before releasing them, clone both repos side by side:
+
+```
+D:\Projects\Personal\style-base
+D:\Projects\Personal\storybook-app
+```
+
+Then, in `storybook-app`:
+
+```bash
+yarn dev:local        # Vite app, SCSS from ../style-base/src/scss
+yarn storybook:local  # Storybook (and its MCP server), same
+```
+
+Both set `STYLE_BASE_PATH=../style-base` (Yarn's script shell handles the variable on
+Windows too). To make it stick for every command, including `yarn test` and
+`yarn build`, create an untracked `.env.local` holding `STYLE_BASE_PATH=../style-base`;
+delete it to go back to the pinned tag. The terminal prints
+`[style-base] using local SCSS: …` whenever the local copy is in use. Saving a
+StyleBase file hot-reloads the styles.
+
+Only SCSS comes from the clone. Nothing is linked into `node_modules`, so
+`package.json` and `yarn.lock` stay untouched.
+
+### Sync process
+
+1. **Change StyleBase** in `style-base`, checking it here with `yarn storybook:local`.
+2. **Release it:** merge to `main` in `style-base`, bump `version` in its
+   `package.json`, then tag and push:
+   ```bash
+   git tag -a v0.2.0 -m "StyleBase v0.2.0"
+   git push origin v0.2.0
+   ```
+   Use semver: a breaking class or token rename is a minor bump while on `0.x`.
+3. **Bump it here:**
+   ```bash
+   yarn up style-base@github:sharathdaniel/style-base#v0.2.0
+   ```
+   Update stories and components for any renamed classes (see the StyleBase commit
+   log), run `yarn test` and `yarn build-storybook`, and open a PR.
+
+---
+
 ## AI-Assisted Development (Storybook MCP)
 
 `@storybook/addon-mcp` exposes a Model Context Protocol server while Storybook runs

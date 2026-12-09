@@ -51,3 +51,6 @@ storybook-static
 # Kendo / Telerik license (do not commit)
 telerik-license.txt
 kendo-ui-license.txt
+
+# Local env (e.g. STYLE_BASE_PATH=../style-base, see README)
+.env*.local
