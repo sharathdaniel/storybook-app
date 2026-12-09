@@ -2,7 +2,7 @@ import type { Preview } from '@storybook/react-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { IconRegistry } from '../src/icons/IconRegistry';
 // Global StyleBase design system (tokens, themes, components, utilities) + Kendo theme.
-import '../src/scss/main.scss';
+import '../src/styles/app.scss';
 
 const preview: Preview = {
   parameters: {

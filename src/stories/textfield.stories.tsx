@@ -50,7 +50,7 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 'Disabled
 export const Sizes: Story = {
   render: () => (
     <div className="u-grid-row">
-      <div className="u-col-6 u-d-flex u-flex-dir-col u-gap-3">
+      <div className="u-col-span-6 u-d-flex u-flex-dir-col u-gap-3">
         {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
           <TextField
             key={size}
@@ -68,7 +68,7 @@ export const Sizes: Story = {
 export const States: Story = {
   render: () => (
     <div className="u-grid-row">
-      <div className="u-col-6 u-d-flex u-flex-dir-col u-gap-3">
+      <div className="u-col-span-6 u-d-flex u-flex-dir-col u-gap-3">
         <TextField defaultValue="Default" aria-label="Default input" />
         <TextField error defaultValue="Error state" aria-label="Error input" />
         <TextField readOnly defaultValue="Readonly" aria-label="Readonly input" />
@@ -83,7 +83,7 @@ export const TextareaStory: Story = {
   name: 'Textarea',
   render: () => (
     <div className="u-grid-row">
-      <div className="u-col-6 u-d-flex u-flex-dir-col u-gap-3">
+      <div className="u-col-span-6 u-d-flex u-flex-dir-col u-gap-3">
         <Textarea rows={3} placeholder="Write something..." aria-label="Default textarea" />
         <Textarea error rows={3} placeholder="Error textarea..." aria-label="Error textarea" />
         <Textarea

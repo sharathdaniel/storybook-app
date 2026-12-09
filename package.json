@@ -60,7 +60,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
-    "react-transition-group": "^4.4.5"
+    "react-transition-group": "^4.4.5",
+    "style-base": "github:sharathdaniel/style-base#v0.1.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

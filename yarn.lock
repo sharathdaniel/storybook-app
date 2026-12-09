@@ -4247,6 +4247,7 @@ __metadata:
     react-transition-group: "npm:^4.4.5"
     sass: "npm:^1.109.0"
     storybook: "npm:^11.0.3"
+    style-base: "github:sharathdaniel/style-base#v0.1.1"
     stylelint: "npm:18.2.0"
     stylelint-config-standard-scss: "npm:^18"
     typescript: "npm:~6.0.3"
@@ -4303,6 +4304,13 @@ __metadata:
   dependencies:
     ansi-regex: "npm:^5.0.1"
   checksum: 10c0/1ae5f212a126fe5b167707f716942490e3933085a5ff6c008ab97ab2f272c8025d3aa218b7bd6ab25729ca20cc81cddb252102f8751e13482a5199e873680952
+  languageName: node
+  linkType: hard
+
+"style-base@github:sharathdaniel/style-base#v0.1.1":
+  version: 0.1.1
+  resolution: "style-base@https://github.com/sharathdaniel/style-base.git#commit=7d896669990dec12d0dbbbfb30e07e9cf16007ae"
+  checksum: 10c0/53b3f709b58c9dde0b349d788b3d481e6fafdf6d4c8c613421a9434d2232b1e88dc97f8cbf5bcd849ac4725eeff62fe7b7dbaeda6a374ba7a30037c93925a528
   languageName: node
   linkType: hard
 
