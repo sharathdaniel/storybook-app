@@ -7,7 +7,7 @@ import storybook from 'eslint-plugin-storybook';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['dist', 'storybook-static', 'node_modules'] },
+  { ignores: ['dist', 'storybook-static', 'node_modules', '.yarn'] },
   {
     files: ['**/*.{ts,tsx}'],
     // react-refresh ships a flat-format "vite" config; react-hooks only ships
