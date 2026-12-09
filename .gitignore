@@ -10,6 +10,15 @@
 npm-debug.log
 yarn-error.log
 
+# Yarn 4 (keep the committed release)
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
 # IDEs and editors
 .idea/
 .project
