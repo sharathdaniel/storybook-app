@@ -17,7 +17,7 @@ It pairs a small set of token-driven UI primitives (Button, Badge, form controls
 
 - **React 19** + **TypeScript**
 - **Vite**: dev server and build
-- **Storybook 10**: component explorer and docs
+- **Storybook 11**: component explorer and docs
 - **KendoReact**: DatePicker, DropDownList, NumericTextBox (free-tier components)
 - **StyleBase**: SCSS architecture (tokens, themes, CSS layers)
 

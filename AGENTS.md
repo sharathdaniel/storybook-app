@@ -16,7 +16,7 @@ design system, do not invent component APIs.
 
 - The MCP server is live only while Storybook runs (`npm run storybook`, at
   `http://localhost:6006/mcp`); it is registered in `.mcp.json`.
-- Use `list-all-documentation` / `get-documentation` to find components and
+- Use `docs-list` / `docs-show` (and `docs-show-story`) to find components and
   their props; validate generated markup against the documented properties.
 - Prefer existing components in `src/components/` over new ones.
 
