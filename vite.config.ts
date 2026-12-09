@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
+// StyleBase SCSS, installed from GitHub (see README "StyleBase").
+const styleBaseScss = 'node_modules/style-base/src/scss';
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   // Served from https://<user>.github.io/storybook-app/ on GitHub Pages.
@@ -13,9 +16,9 @@ export default defineConfig(({ command }) => ({
   css: {
     preprocessorOptions: {
       scss: {
-        // Mirror the old Angular stylePreprocessorOptions.includePaths so SCSS
-        // can `@use 'abstracts/...'`, `'tokens/...'`, etc. without long relative paths.
-        loadPaths: ['src/scss'],
+        // StyleBase's src/scss on the load path, so app SCSS can
+        // `@use 'abstracts/...'` and src/styles/app.scss can load its `main`.
+        loadPaths: [styleBaseScss],
         // Silence Dart Sass deprecation warnings originating in node_modules
         // (the Kendo theme SCSS we now compile selectively).
         quietDeps: true,

@@ -80,7 +80,7 @@
   },
   "overrides": [
     {
-      "files": ["src/scss/components/**/*.scss"],
+      "files": ["src/styles/components/**/*.scss"],
       "rules": {
         "no-descending-specificity": null,
         "selector-max-compound-selectors": null,

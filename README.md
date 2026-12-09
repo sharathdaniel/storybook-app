@@ -57,21 +57,34 @@ src/
 ├── layout/       App shell: MainLayout, MainHeader, Sidebar
 ├── pages/        ComponentsDemo (demo page)
 ├── icons/        SVG sprite icon system
-└── scss/         The StyleBase system (see Styling)
+└── styles/       App styles: entry (app.scss), Kendo theme + token map
 ```
 
 Components use React 19's ref-as-prop pattern and consume only StyleBase semantic
 tokens, so they stay theme-aware (light/dark) without per-component overrides.
 
 The KendoReact theme is scoped to only the components in use, keeping the CSS
-bundle lean (see `src/scss/vendor/`).
+bundle lean (see `src/styles/vendor/`).
 
 ---
 
 ## Styling (StyleBase)
 
-The full SCSS system lives under `src/scss/` (tokens, abstracts, base, components,
-layout, utilities) on a layered cascade: `reset, base, plugins, components, utilities`.
+StyleBase is a dependency, installed from GitHub at a pinned tag
+(`"style-base": "github:sharathdaniel/style-base#vX.Y.Z"` in `package.json`), not a copy.
+Its SCSS (tokens, abstracts, base, components, layout, utilities) is on the Sass load path
+(`node_modules/style-base/src/scss`, set in `vite.config.ts`), on a layered cascade:
+`reset, base, plugins, components, utilities`.
+
+`src/styles/app.scss` is the single entry: it loads StyleBase's `main`, then the
+app-owned layers that are not part of StyleBase:
+
+- `src/styles/vendor/`: the KendoReact theme, compiled selectively into `@layer plugins`
+- `src/styles/components/_kendo-overrides.scss`: maps Kendo's `--kendo-color-*` onto
+  StyleBase semantic tokens, in `@layer components`
+
+App SCSS uses StyleBase mixins as usual: `@use 'abstracts/mixins/breakpoint' as *;`.
+Yarn 4 only fetches git dependencies listed in `approvedGitRepositories` (`.yarnrc.yml`).
 
 - **Architecture & rules:** [`AGENTS.md`](AGENTS.md), the canonical StyleBase rules enforced in this repo (also read by Claude Code via `CLAUDE.md`, and by Cursor via `.cursor/rules/`).
 - **Full StyleBase docs:** https://github.com/sharathdaniel/style-base

@@ -39,7 +39,7 @@ export const ButtonGroup: Story = {
 export const InputGroup: Story = {
   render: () => (
     <div className="u-grid-row">
-      <div className="u-col-6">
+      <div className="u-col-span-6">
         <div className="app-c-input-group">
           <TextField placeholder="First name" aria-label="First name" />
           <TextField placeholder="Last name" aria-label="Last name" />
@@ -53,7 +53,7 @@ export const InputGroup: Story = {
 export const Mixed: Story = {
   render: () => (
     <div className="u-grid-row">
-      <div className="u-col-6">
+      <div className="u-col-span-6">
         <div className="app-c-input-group">
           <TextField placeholder="Search..." aria-label="Search" />
           <Button variant="primary">Search</Button>

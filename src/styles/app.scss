@@ -1,0 +1,22 @@
+/*
+ * App styles - entry point.
+ *
+ * 1. StyleBase (installed from GitHub, see README "StyleBase"): reset, tokens,
+ *    themes, base, components and utilities. It also declares the layer order
+ *    (reset, base, plugins, components, utilities), so the layers below slot in
+ *    regardless of load order.
+ * 2. App-owned additions, kept out of StyleBase:
+ *    - vendor/      third-party theme CSS        -> @layer plugins
+ *    - components/  Kendo -> StyleBase token map -> @layer components
+ */
+
+@use 'sass:meta';
+
+/* StyleBase (resolved through the `loadPaths` entry in vite.config.ts) */
+@include meta.load-css('main');
+
+/* Plugins (node_modules) - third-party vendor styles */
+@include meta.load-css('vendor');
+
+/* App components */
+@include meta.load-css('components/kendo-overrides');

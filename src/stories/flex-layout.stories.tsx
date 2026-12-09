@@ -8,8 +8,8 @@ import { LayoutCell } from './LayoutCell';
  * two-dimensional control.
  *
  * - Container: `u-flex-row` (wraps, default gap `--space-4`)
- * - Columns: `u-col-{1-12}`, `u-col-auto` (content width), `u-col-fill` (grow)
- * - Responsive: `u-col-{sm|md|lg|xl|2xl}-{1-12}`
+ * - Columns: `u-col-span-{1-12}`, `u-col-auto` (content width), `u-col-fill` (grow)
+ * - Responsive: `{sm|md|lg|xl|2xl}:u-col-span-{1-12}`
  * - Gaps: `u-gap-{key}`, `u-col-gap-{key}`, `u-row-gap-{key}` (spacing scale)
  *
  * Never combine `u-flex-row` and `u-col-*` on the same element - nest the
@@ -27,16 +27,16 @@ type Story = StoryObj;
 export const ColumnSpans: Story = {
   render: () => (
     <div className="u-flex-row">
-      <LayoutCell className="u-col-12">u-col-12</LayoutCell>
-      <LayoutCell className="u-col-6">u-col-6</LayoutCell>
-      <LayoutCell className="u-col-6">u-col-6</LayoutCell>
-      <LayoutCell className="u-col-4">u-col-4</LayoutCell>
-      <LayoutCell className="u-col-4">u-col-4</LayoutCell>
-      <LayoutCell className="u-col-4">u-col-4</LayoutCell>
-      <LayoutCell className="u-col-3">u-col-3</LayoutCell>
-      <LayoutCell className="u-col-3">u-col-3</LayoutCell>
-      <LayoutCell className="u-col-3">u-col-3</LayoutCell>
-      <LayoutCell className="u-col-3">u-col-3</LayoutCell>
+      <LayoutCell className="u-col-span-12">u-col-span-12</LayoutCell>
+      <LayoutCell className="u-col-span-6">u-col-span-6</LayoutCell>
+      <LayoutCell className="u-col-span-6">u-col-span-6</LayoutCell>
+      <LayoutCell className="u-col-span-4">u-col-span-4</LayoutCell>
+      <LayoutCell className="u-col-span-4">u-col-span-4</LayoutCell>
+      <LayoutCell className="u-col-span-4">u-col-span-4</LayoutCell>
+      <LayoutCell className="u-col-span-3">u-col-span-3</LayoutCell>
+      <LayoutCell className="u-col-span-3">u-col-span-3</LayoutCell>
+      <LayoutCell className="u-col-span-3">u-col-span-3</LayoutCell>
+      <LayoutCell className="u-col-span-3">u-col-span-3</LayoutCell>
     </div>
   ),
 };
@@ -49,7 +49,7 @@ export const Responsive: Story = {
   render: () => (
     <div className="u-flex-row">
       {[1, 2, 3, 4, 5, 6].map((n) => (
-        <LayoutCell key={n} className="u-col-12 u-col-md-6 u-col-lg-4">
+        <LayoutCell key={n} className="u-col-span-12 md:u-col-span-6 lg:u-col-span-4">
           12 / md-6 / lg-4
         </LayoutCell>
       ))}
@@ -74,11 +74,11 @@ export const Gaps: Story = {
     <div className="u-d-flex u-flex-dir-col u-gap-5">
       {(['u-gap-1', 'u-gap-6', 'u-col-gap-6 u-row-gap-1'] as const).map((gap) => (
         <div key={gap}>
-          <p className="u-text-sm u-text-secondary u-mb-1">{gap}</p>
+          <p className="u-fs-sm u-text-secondary u-mb-1">{gap}</p>
           <div className={`u-flex-row ${gap}`}>
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <LayoutCell key={n} className="u-col-3">
-                u-col-3
+              <LayoutCell key={n} className="u-col-span-3">
+                u-col-span-3
               </LayoutCell>
             ))}
           </div>

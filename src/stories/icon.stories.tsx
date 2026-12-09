@@ -29,11 +29,11 @@ type Story = StoryObj<typeof Icon>;
 
 export const Default: Story = {};
 
-/** Every `u-icon-*` size on the icon scale (8px to 48px). */
+/** Every `u-icon-*` size on the icon scale (12px to 48px). */
 export const Sizes: Story = {
   render: () => (
     <div className="u-flex-row u-gap-4 u-items-end">
-      {(['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const).map((size) => (
+      {(['sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const).map((size) => (
         <div key={size} className="u-d-flex u-flex-dir-col u-items-center u-gap-1">
           <Icon name="icon-home" className={`app-c-icon u-icon-${size}`} />
           <span>{size}</span>
