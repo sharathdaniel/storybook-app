@@ -31,6 +31,8 @@ const meta: Meta<DatePickerArgs> = {
       defaultValue={value ? new Date(value) : null}
       format={format}
       disabled={disabled}
+      // KendoReact 16+ no longer sets a default aria-label ("Select date").
+      ariaLabel="Select date"
     />
   ),
 };
