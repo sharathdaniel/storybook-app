@@ -14,7 +14,7 @@ Before building or editing UI, use the **Storybook MCP** tools to discover the
 existing components and their documented props/args - build against the real
 design system, do not invent component APIs.
 
-- The MCP server is live only while Storybook runs (`npm run storybook`, at
+- The MCP server is live only while Storybook runs (`yarn storybook`, at
   `http://localhost:6006/mcp`); it is registered in `.mcp.json`.
 - Use `docs-list` / `docs-show` (and `docs-show-story`) to find components and
   their props; validate generated markup against the documented properties.

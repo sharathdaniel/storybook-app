@@ -25,22 +25,24 @@ It pairs a small set of token-driven UI primitives (Button, Badge, form controls
 
 ## Getting Started
 
-```bash
-npm install
+Uses **Yarn 4** (`packageManager` in `package.json`). The release is committed in `.yarn/releases/` and referenced by `yarnPath`, so Corepack (`corepack enable`) and a global classic Yarn 1.22 both run the same Yarn 4. Like style-base, it keeps Yarn 4's defaults: dependency install scripts are off, and versions published in the last 24 hours are held back (`npmMinimalAgeGate`).
 
-npm run dev          # Vite app          → http://localhost:5173
-npm run storybook    # component explorer → http://localhost:6006
-npm run build        # type-check + production build
-npm run preview      # preview the production build
+```bash
+yarn install
+
+yarn dev              # Vite app          → http://localhost:5173
+yarn storybook        # component explorer → http://localhost:6006
+yarn build            # type-check + production build
+yarn preview          # preview the production build
 ```
 
 Quality:
 
 ```bash
-npm run lint         # ESLint (TS/React/stories)
-npm run lint:scss    # Stylelint (SCSS)
-npm run format:check # Prettier check
-npm run test         # Vitest: every story runs as a browser test, incl. axe a11y checks
+yarn lint             # ESLint (TS/React/stories)
+yarn lint:scss        # Stylelint (SCSS)
+yarn format:check     # Prettier check
+yarn test             # Vitest: every story runs as a browser test, incl. axe a11y checks
 ```
 
 ---
