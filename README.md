@@ -86,7 +86,7 @@ app-owned layers that are not part of StyleBase:
 App SCSS uses StyleBase mixins as usual: `@use 'abstracts/mixins/breakpoint' as *;`.
 Yarn 4 only fetches git dependencies listed in `approvedGitRepositories` (`.yarnrc.yml`).
 
-- **Architecture & rules:** [`AGENTS.md`](AGENTS.md), the canonical StyleBase rules enforced in this repo (also read by Claude Code via `CLAUDE.md`, and by Cursor via `.cursor/rules/`).
+- **Architecture & rules:** the canonical StyleBase rules ship with the package, in `node_modules/style-base/src/scss/STYLEBASE.md`. [`AGENTS.md`](AGENTS.md) points AI agents at that file and adds this repo's placement rules. Claude Code reads it via `CLAUDE.md` and `.claude/rules/`, and Cursor via `.cursor/rules/`.
 - **Full StyleBase docs:** https://github.com/sharathdaniel/style-base
 - **Adopting StyleBase elsewhere:** [StyleBase installation guide](https://github.com/sharathdaniel/style-base/blob/main/INSTALLATION.md)
 
