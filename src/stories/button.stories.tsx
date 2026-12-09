@@ -85,19 +85,19 @@ export const TrailingIcon: Story = {
 export const IconButtons: Story = {
   render: () => (
     <div className="u-flex-row u-gap-4">
-      <IconButton size="xs" aria-label="Extra small">
+      <IconButton size="xs" aria-label="XS, extra small">
         XS
       </IconButton>
-      <IconButton size="sm" aria-label="Small">
+      <IconButton size="sm" aria-label="S, small">
         S
       </IconButton>
-      <IconButton size="md" aria-label="Medium">
+      <IconButton size="md" aria-label="M, medium">
         M
       </IconButton>
-      <IconButton size="lg" aria-label="Large">
+      <IconButton size="lg" aria-label="L, large">
         L
       </IconButton>
-      <IconButton variant="secondary" size="md" aria-label="Secondary medium">
+      <IconButton variant="secondary" size="md" aria-label="M, secondary medium">
         M
       </IconButton>
     </div>
