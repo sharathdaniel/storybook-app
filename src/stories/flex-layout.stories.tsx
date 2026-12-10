@@ -74,7 +74,7 @@ export const Gaps: Story = {
     <div className="u-d-flex u-flex-dir-col u-gap-5">
       {(['u-gap-1', 'u-gap-6', 'u-col-gap-6 u-row-gap-1'] as const).map((gap) => (
         <div key={gap}>
-          <p className="u-fs-sm u-text-secondary u-mb-1">{gap}</p>
+          <p className="u-fs-xs u-text-secondary u-mb-1">{gap}</p>
           <div className={`u-flex-row ${gap}`}>
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <LayoutCell key={n} className="u-col-span-3">
