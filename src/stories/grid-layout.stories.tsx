@@ -76,7 +76,7 @@ export const AutoFitAndFill: Story = {
     <div className="u-d-flex u-flex-dir-col u-gap-5">
       {(['u-grid-auto-fit', 'u-grid-auto-fill'] as const).map((helper) => (
         <div key={helper}>
-          <p className="u-fs-sm u-text-secondary u-mb-1">{helper}</p>
+          <p className="u-fs-xs u-text-secondary u-mb-1">{helper}</p>
           <div
             className={`u-grid-row ${helper}`}
             style={{ '--grid-auto-min': '8rem' } as CSSProperties}

@@ -11,7 +11,7 @@ export function LayoutCell({
 }: Readonly<{ className?: string; children: ReactNode }>) {
   return (
     <div
-      className={cx('u-p-2 u-text-center u-fs-sm u-truncate', className)}
+      className={cx('u-p-2 u-text-center u-fs-xs u-truncate', className)}
       style={{
         background: 'var(--bg-surface-subtle)',
         border: '1px solid var(--border-light)',

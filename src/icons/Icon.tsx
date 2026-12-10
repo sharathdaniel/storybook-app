@@ -14,7 +14,7 @@ export function Icon({ name, ariaLabel, className = 'app-c-icon' }: Readonly<Ico
   return (
     <span className={className}>
       <svg
-        className="app-c-svg-icon"
+        className="app-c-icon-svg"
         focusable="false"
         role={ariaLabel ? 'img' : undefined}
         aria-hidden={ariaLabel ? undefined : true}
