@@ -1,3 +1,5 @@
+@use 'abstracts/control-sizes' as *;
+
 /*
  * Kendo UI for React - StyleBase token mapping (our customization).
  * Remaps Kendo's `--kendo-color-*` CSS variables onto StyleBase semantic
@@ -31,5 +33,24 @@
     --kendo-color-success: var(--status-success);
     --kendo-color-warning: var(--status-warning);
     --kendo-color-error: var(--status-error);
+  }
+
+  /*
+   * Control heights: Kendo derives input/picker height from padding and line
+   * height (~30px at md). Pin each single-line Kendo field to the matching
+   * StyleBase control height so it lines up with StyleBase buttons and text
+   * fields. Listed by component, so multi-line fields (textarea, multiselect)
+   * keep growing. KendoReact omits the size class at the default size, which
+   * is md.
+   */
+  :is(.k-datepicker, .k-dropdownlist, .k-numerictextbox) {
+    block-size: control-size(md, 'height');
+
+    @each $size in (sm, md, lg) {
+      &.k-input-#{$size},
+      &.k-picker-#{$size} {
+        block-size: control-size($size, 'height');
+      }
+    }
   }
 }
