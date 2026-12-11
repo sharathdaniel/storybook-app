@@ -39,7 +39,7 @@ const preview: Preview = {
       attributeName: 'data-theme',
     }),
     // Icons render via <use href="#icon-*">, so the sprite of <symbol>s must be in
-    // the DOM for every story that uses <Icon/> (the app renders it in App.tsx).
+    // the DOM for every story that uses <Icon/>.
     (Story) => (
       <>
         <IconRegistry className="u-d-none" />

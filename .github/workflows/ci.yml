@@ -18,8 +18,7 @@ jobs:
       - run: yarn lint
       - run: yarn lint:scss
       - run: yarn format:check
-      # Type-check + production build of the Vite app.
-      - run: yarn build
+      - run: yarn typecheck
       # Browser used by @storybook/addon-vitest (Vitest browser mode).
       - run: yarn playwright install chromium --with-deps
       # Runs every story as a test, including the a11y checks.
