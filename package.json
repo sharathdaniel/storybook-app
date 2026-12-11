@@ -59,7 +59,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-transition-group": "^4.4.5",
-    "style-base": "github:sharathdaniel/style-base#v0.3.0"
+    "style-base": "github:sharathdaniel/style-base#v0.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
