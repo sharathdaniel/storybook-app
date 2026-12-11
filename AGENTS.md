@@ -20,13 +20,15 @@ Project-specific placement on top of those rules:
   edit files under `node_modules/style-base`; change StyleBase in its own repository,
   tag a release, then bump the tag here.
 - App-owned SCSS lives in `src/styles/`. `src/styles/app.scss` is the only entry
-  (imported by `src/main.tsx` and `.storybook/preview.tsx`): StyleBase `main` first,
+  (imported by `.storybook/preview.tsx`): StyleBase `main` first,
   then the app layers.
 - Third-party theme CSS goes in `src/styles/vendor/` and loads into `@layer plugins`.
 - Kendo-to-StyleBase token mapping goes in `src/styles/components/_kendo-overrides.scss`
   (`@layer components`, semantic tokens only).
-- Component and page SCSS next to their TSX (`src/layout/**`, `src/pages/**`) may
-  `@use 'abstracts/...'`: StyleBase's `src/scss` is on the Sass load path.
+- Any SCSS under `src/` may `@use 'abstracts/...'`: StyleBase's `src/scss` is on the
+  Sass load path.
+- Storybook is the only showcase: there is no standalone app or demo page. Show new
+  components and variants as stories in `src/stories/`.
 
 ## Component discovery (Storybook MCP)
 

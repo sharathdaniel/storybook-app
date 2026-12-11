@@ -4,24 +4,6 @@
   "tasks": [
     {
       "type": "npm",
-      "script": "dev",
-      "isBackground": true,
-      "problemMatcher": {
-        "owner": "typescript",
-        "pattern": "$tsc",
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "Local:\\s+https?://"
-          }
-        }
-      }
-    },
-    {
-      "type": "npm",
       "script": "storybook",
       "isBackground": true,
       "problemMatcher": {

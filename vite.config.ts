@@ -5,7 +5,7 @@ import { playwright } from '@vitest/browser-playwright';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
 // https://vite.dev/config/
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ mode }) => {
   // StyleBase SCSS: the installed package (pinned tag) by default, or a local clone
   // when STYLE_BASE_PATH is set (`yarn dev:local` / `yarn storybook:local`, or a
   // `.env.local` file). See README "Developing against a local StyleBase".
@@ -16,9 +16,6 @@ export default defineConfig(({ command, mode }) => {
   if (localStyleBase) createLogger().info(`[style-base] using local SCSS: ${styleBaseScss}`);
 
   return {
-    // Served from https://<user>.github.io/storybook-app/ on GitHub Pages.
-    // Dev server stays at root.
-    base: command === 'build' ? '/storybook-app/' : '/',
     plugins: [react()],
     css: {
       preprocessorOptions: {

@@ -26,7 +26,7 @@ jobs:
           node-version: 24
           cache: yarn
       - run: yarn install --immutable
-      # Builds the Vite app into dist/ and Storybook into dist/storybook/.
+      # Builds Storybook into dist/ (site root), plus a redirect from the old /storybook/ path.
       - run: yarn build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

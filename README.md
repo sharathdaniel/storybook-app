@@ -8,15 +8,17 @@ It pairs a small set of token-driven UI primitives (Button, Badge, form controls
 
 ## Live
 
-- **App:** http://sharathdaniel.com/storybook-app/
-- **Storybook:** http://sharathdaniel.com/storybook-app/storybook/
+- **Storybook:** http://sharathdaniel.com/storybook-app/
+
+Storybook is the only showcase: there is no separate demo app. The old
+`/storybook-app/storybook/` address redirects to the root.
 
 ---
 
 ## Stack
 
 - **React 19** + **TypeScript**
-- **Vite**: dev server and build
+- **Vite**: Storybook's builder (Sass load path, Vitest config)
 - **Storybook 11**: component explorer and docs
 - **KendoReact**: DatePicker, DropDownList, NumericTextBox (free-tier components)
 - **StyleBase**: SCSS architecture (tokens, themes, CSS layers)
@@ -30,10 +32,9 @@ Uses **Yarn 4** (`packageManager` in `package.json`). The release is committed i
 ```bash
 yarn install
 
-yarn dev              # Vite app          → http://localhost:5173
 yarn storybook        # component explorer → http://localhost:6006
-yarn build            # type-check + production build
-yarn preview          # preview the production build
+yarn typecheck        # TypeScript check
+yarn build-storybook  # static Storybook build → storybook-static/
 ```
 
 Quality:
@@ -54,8 +55,6 @@ src/
 ├── components/   StyleBase UI primitives: Button, IconButton, Badge,
 │                 TextField, Textarea, Checkbox, Radio, Toggle
 ├── stories/      Storybook stories (incl. 3 KendoReact components)
-├── layout/       App shell: MainLayout, MainHeader, Sidebar
-├── pages/        ComponentsDemo (demo page)
 ├── icons/        SVG sprite icon system
 └── styles/       App styles: entry (app.scss), Kendo theme + token map
 ```
@@ -98,8 +97,8 @@ Yarn 4 only fetches git dependencies listed in `approvedGitRepositories` (`.yarn
 - **Vitest** (browser mode, via `@storybook/addon-vitest`): runs every story as a
   Playwright/Chromium test; a11y violations fail the run (`a11y: { test: 'error' }`)
 - **Husky** + **lint-staged**: pre-commit enforcement
-- **GitHub Actions**: `ci.yml` gates PRs (lint, format, builds, story tests);
-  `deploy.yml` publishes to GitHub Pages
+- **GitHub Actions**: `ci.yml` gates PRs (lint, format, type-check, story tests,
+  Storybook build); `deploy.yml` publishes Storybook to GitHub Pages
 - **LF line endings**: enforced via `.gitattributes`, `.editorconfig`, and Prettier
 
 For this repo only:
@@ -124,13 +123,12 @@ D:\Projects\Personal\storybook-app
 Then, in `storybook-app`:
 
 ```bash
-yarn dev:local        # Vite app, SCSS from ../style-base/src/scss
-yarn storybook:local  # Storybook (and its MCP server), same
+yarn storybook:local  # Storybook (and its MCP server), SCSS from ../style-base/src/scss
 ```
 
-Both set `STYLE_BASE_PATH=../style-base` (Yarn's script shell handles the variable on
+It sets `STYLE_BASE_PATH=../style-base` (Yarn's script shell handles the variable on
 Windows too). To make it stick for every command, including `yarn test` and
-`yarn build`, create an untracked `.env.local` holding `STYLE_BASE_PATH=../style-base`;
+`yarn build-storybook`, create an untracked `.env.local` holding `STYLE_BASE_PATH=../style-base`;
 delete it to go back to the pinned tag. The terminal prints
 `[style-base] using local SCSS: …` whenever the local copy is in use. Saving a
 StyleBase file hot-reloads the styles.
