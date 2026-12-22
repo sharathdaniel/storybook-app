@@ -4201,7 +4201,7 @@ __metadata:
     react-transition-group: "npm:^4.4.5"
     sass: "npm:^1.109.0"
     storybook: "npm:^11.0.3"
-    style-base: "github:sharathdaniel/style-base#v0.4.0"
+    style-base: "github:sharathdaniel/style-base#v0.4.1"
     stylelint: "npm:18.2.0"
     stylelint-config-standard-scss: "npm:^18"
     typescript: "npm:~6.0.3"
@@ -4261,10 +4261,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"style-base@github:sharathdaniel/style-base#v0.4.0":
-  version: 0.4.0
-  resolution: "style-base@https://github.com/sharathdaniel/style-base.git#commit=3dc1a4228392f9736c12364a5c04b08de6493a71"
-  checksum: 10c0/61839c9934af40295a41370ed0ab0ccadf39b36068304c9d780c1fa204af01a172572e88aab2be6cae0c8020e59fd98e9c884657c4f83916bdfe95afe4816184
+"style-base@github:sharathdaniel/style-base#v0.4.1":
+  version: 0.4.1
+  resolution: "style-base@https://github.com/sharathdaniel/style-base.git#commit=df5808f2c28f3b4c6bf7b63e87b5069433773373"
+  checksum: 10c0/556ddd724015537bb389c2ca0a8ed9639a0e9f5d7669cc573aea6a0407198e12e46f3d899bd4e12fe3813a66d15e0e6efb80156f3a87806204a517f55f74e108
   languageName: node
   linkType: hard
 
