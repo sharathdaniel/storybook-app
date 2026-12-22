@@ -7,7 +7,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // StyleBase SCSS: the installed package (pinned tag) by default, or a local clone
-  // when STYLE_BASE_PATH is set (`yarn dev:local` / `yarn storybook:local`, or a
+  // when STYLE_BASE_PATH is set (`yarn storybook:local`, or a
   // `.env.local` file). See README "Developing against a local StyleBase".
   const localStyleBase = loadEnv(mode, '.', 'STYLE_BASE_').STYLE_BASE_PATH;
   const styleBaseScss = localStyleBase
@@ -30,25 +30,24 @@ export default defineConfig(({ mode }) => {
       },
     },
     test: {
-      projects: [
-        {
-          // Inherit this root config (react plugin, scss loadPaths) into the project.
-          extends: true,
-          // Runs every story as a browser test; also runs the a11y checks
-          // configured in .storybook/preview.tsx (parameters.a11y). Preview
-          // annotations are applied automatically (Storybook >= 10.3).
-          plugins: [storybookTest({ configDir: '.storybook' })],
-          test: {
-            name: 'storybook',
-            browser: {
-              enabled: true,
-              headless: true,
-              provider: playwright(),
-              instances: [{ browser: 'chromium' }],
-            },
+      // One project per theme, so the a11y checks cover light and dark.
+      projects: (['light', 'dark'] as const).map((theme) => ({
+        // Inherit this root config (react plugin, scss loadPaths) into the project.
+        extends: true as const,
+        // Runs every story as a browser test; also runs the a11y checks
+        // configured in .storybook/preview.tsx (parameters.a11y). Preview
+        // annotations are applied automatically (Storybook >= 10.3).
+        plugins: [storybookTest({ configDir: '.storybook', initialGlobals: { theme } })],
+        test: {
+          name: `storybook-${theme}`,
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
           },
         },
-      ],
+      })),
     },
   };
 });

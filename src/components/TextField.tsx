@@ -4,7 +4,7 @@ import { cx } from './cx';
 // Omit the native numeric `size` attribute so we can use a variant size token.
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   size?: 'sm' | 'md' | 'lg' | 'xl';
-  /** Error state styling. */
+  /** Error state: styling plus `aria-invalid`. Link the message with `aria-describedby`. */
   error?: boolean;
   ref?: Ref<HTMLInputElement>;
 }
@@ -28,12 +28,14 @@ export function TextField({
         error && 'app-c-textfield-error',
         className,
       )}
+      aria-invalid={error || undefined}
       {...rest}
     />
   );
 }
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Error state: styling plus `aria-invalid`. Link the message with `aria-describedby`. */
   error?: boolean;
   ref?: Ref<HTMLTextAreaElement>;
 }
@@ -52,6 +54,7 @@ export function Textarea({ error = false, className, ref, ...rest }: Readonly<Te
         error && 'app-c-textfield-error',
         className,
       )}
+      aria-invalid={error || undefined}
       {...rest}
     />
   );

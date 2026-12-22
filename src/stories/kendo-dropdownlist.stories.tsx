@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen, userEvent } from 'storybook/test';
 import { DropDownList } from '@progress/kendo-react-dropdowns';
 
 /**
@@ -48,5 +49,14 @@ type Story = StoryObj<DropDownListArgs>;
 export const Default: Story = {};
 
 export const WithSelection: Story = { args: { value: 'Medium' } };
+
+/** List popup open, so the a11y checks cover it too. */
+export const Open: Story = {
+  args: { value: 'Medium' },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('combobox'));
+    await expect(await screen.findByRole('option', { name: 'Large' })).toBeVisible();
+  },
+};
 
 export const Disabled: Story = { args: { disabled: true, value: 'Large' } };

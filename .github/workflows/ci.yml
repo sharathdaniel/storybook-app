@@ -2,8 +2,11 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # Called by deploy.yml, which runs these checks on main before publishing.
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   quality:

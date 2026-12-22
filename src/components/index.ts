@@ -10,3 +10,6 @@ export { Radio } from './Radio';
 export type { RadioProps } from './Radio';
 export { Toggle } from './Toggle';
 export type { ToggleProps } from './Toggle';
+export { Icon } from '../icons/Icon';
+export type { IconName, IconProps } from '../icons/Icon';
+export { IconRegistry } from '../icons/IconRegistry';

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { TextField, Textarea } from '../components';
 
 /**
@@ -40,6 +41,9 @@ export const Default: Story = {};
 export const ErrorState: Story = {
   name: 'Error',
   args: { error: true, defaultValue: 'Invalid value' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox')).toBeInvalid();
+  },
 };
 
 export const Readonly: Story = { args: { readOnly: true, defaultValue: 'Readonly value' } };

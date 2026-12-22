@@ -28,6 +28,9 @@
     --kendo-color-primary: var(--btn-primary-bg);
     --kendo-color-on-primary: var(--btn-primary-color);
 
+    /* Primary as text on a surface (calendar title, today): needs the link colour in dark */
+    --kendo-color-primary-on-surface: var(--text-link);
+
     /* Status */
     --kendo-color-info: var(--status-info);
     --kendo-color-success: var(--status-success);

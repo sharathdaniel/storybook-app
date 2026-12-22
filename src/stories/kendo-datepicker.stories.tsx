@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen, userEvent } from 'storybook/test';
 import { DatePicker } from '@progress/kendo-react-dateinputs';
 
 /**
@@ -43,5 +44,30 @@ type Story = StoryObj<DatePickerArgs>;
 export const Default: Story = {};
 
 export const WithValue: Story = { args: { value: Date.now() } };
+
+/** Calendar popup open, so the a11y checks cover it too. */
+export const Open: Story = {
+  args: { value: Date.now() },
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          // Kendo's scrolling month strip is not a tab stop; the calendar beside it
+          // reaches every month by keyboard. Skip only this rule, only for Kendo scrollers.
+          {
+            id: 'scrollable-region-focusable',
+            selector: '*:not(select, textarea, .k-scrollable)',
+          },
+        ],
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const toggle = canvasElement.querySelector('.k-input-button');
+    await expect(toggle).not.toBeNull();
+    await userEvent.click(toggle!);
+    await expect((await screen.findAllByRole('grid'))[0]).toBeVisible();
+  },
+};
 
 export const Disabled: Story = { args: { disabled: true, value: Date.now() } };

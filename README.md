@@ -8,7 +8,7 @@ It pairs a small set of token-driven UI primitives (Button, Badge, form controls
 
 ## Live
 
-- **Storybook:** http://sharathdaniel.com/storybook-app/
+- **Storybook:** https://sharathdaniel.com/storybook-app/
 
 Storybook is the only showcase: there is no separate demo app. The old
 `/storybook-app/storybook/` address redirects to the root.
@@ -43,7 +43,7 @@ Quality:
 yarn lint             # ESLint (TS/React/stories)
 yarn lint:scss        # Stylelint (SCSS)
 yarn format:check     # Prettier check
-yarn test             # Vitest: every story runs as a browser test, incl. axe a11y checks
+yarn test             # Vitest: every story runs as a browser test in light and dark, incl. axe a11y checks
 ```
 
 ---
@@ -95,10 +95,11 @@ Yarn 4 only fetches git dependencies listed in `approvedGitRepositories` (`.yarn
 
 - **Stylelint** + **Prettier**: SCSS linting and formatting
 - **Vitest** (browser mode, via `@storybook/addon-vitest`): runs every story as a
-  Playwright/Chromium test; a11y violations fail the run (`a11y: { test: 'error' }`)
+  Playwright/Chromium test, once per theme; a11y violations fail the run (`a11y: { test: 'error' }`)
 - **Husky** + **lint-staged**: pre-commit enforcement
 - **GitHub Actions**: `ci.yml` gates PRs (lint, format, type-check, story tests,
-  Storybook build); `deploy.yml` publishes Storybook to GitHub Pages
+  Storybook build); on `main`, `deploy.yml` runs the same checks, then publishes
+  Storybook to GitHub Pages
 - **LF line endings**: enforced via `.gitattributes`, `.editorconfig`, and Prettier
 
 For this repo only:

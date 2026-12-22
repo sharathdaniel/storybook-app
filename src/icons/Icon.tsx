@@ -1,5 +1,8 @@
-interface IconProps {
-  name: string;
+/** Symbol ids defined in `IconRegistry`; add new icons to both. */
+export type IconName = 'icon-home' | 'icon-user';
+
+export interface IconProps {
+  name: IconName;
   /**
    * Accessibility:
    * - Use `ariaLabel` ONLY for standalone / status icons
