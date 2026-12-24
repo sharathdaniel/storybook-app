@@ -41,3 +41,5 @@ design system; do not invent component APIs.
 - Use `docs-list` / `docs-show` (and `docs-show-story`) to find components and
   their props; validate generated markup against the documented properties.
 - Prefer existing components in `src/components/` over new ones.
+- If the Storybook MCP is unavailable, read `src/components/` and `src/stories/`
+  instead.
