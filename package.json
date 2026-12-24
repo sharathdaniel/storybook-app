@@ -1,11 +1,11 @@
 {
-  "name": "storybook-app",
+  "name": "style-base-storybook",
   "version": "0.0.0",
   "license": "0BSD",
   "type": "module",
   "scripts": {
     "typecheck": "tsc -b",
-    "build:pages": "tsc -b && storybook build -o dist && node scripts/old-storybook-redirect.mjs dist",
+    "build:pages": "tsc -b && storybook build -o dist",
     "lint": "eslint .",
     "lint:scss": "stylelint \"src/**/*.scss\"",
     "format:check": "prettier --check \"{src,.storybook}/**/*.{scss,ts,tsx,js,jsx,html,json}\"",

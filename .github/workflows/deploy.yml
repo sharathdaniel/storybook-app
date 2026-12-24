@@ -30,7 +30,7 @@ jobs:
           node-version: 24
           cache: yarn
       - run: yarn install --immutable
-      # Builds Storybook into dist/ (site root), plus a redirect from the old /storybook/ path.
+      # Builds Storybook into dist/ (site root).
       - run: yarn build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
