@@ -1,4 +1,4 @@
-# storybook-app
+# style-base-storybook
 
 A **React + Storybook component library**, styled with [StyleBase](https://github.com/sharathdaniel/style-base) and integrating [KendoReact](https://www.telerik.com/kendo-react-ui) components.
 
@@ -8,10 +8,9 @@ It pairs a small set of token-driven UI primitives (Button, Badge, form controls
 
 ## Live
 
-- **Storybook:** https://sharathdaniel.com/storybook-app/
+- **Storybook:** https://sharathdaniel.com/style-base-storybook/
 
-Storybook is the only showcase: there is no separate demo app. The old
-`/storybook-app/storybook/` address redirects to the root.
+Storybook is the only showcase: there is no separate demo app.
 
 ---
 
@@ -118,10 +117,10 @@ changes before releasing them, clone both repos side by side:
 
 ```
 D:\Projects\Personal\style-base
-D:\Projects\Personal\storybook-app
+D:\Projects\Personal\style-base-storybook
 ```
 
-Then, in `storybook-app`:
+Then, in `style-base-storybook`:
 
 ```bash
 yarn storybook:local  # Storybook (and its MCP server), SCSS from ../style-base/src/scss
